@@ -955,6 +955,8 @@
             var d = portfolioData;
             var t = d.theme;
             var isDark = ['dark', 'royal', 'midnight'].indexOf(t.name) !== -1;
+            var nl = '\n';
+            var tab = '    ';
             
             var socialIcons = {
                 linkedin: 'fab fa-linkedin',
@@ -970,144 +972,399 @@
             var socialLinks = '';
             for (var key in d.social) {
                 if (d.social[key]) {
-                    socialLinks += '<a href="' + d.social[key] + '" target="_blank" class="social-icon"><i class="' + socialIcons[key] + '"></i></a>';
+                    socialLinks += nl + tab + tab + tab + '<a href="' + d.social[key] + '" target="_blank" class="social-icon">' + nl + tab + tab + tab + tab + '<i class="' + socialIcons[key] + '"></i>' + nl + tab + tab + tab + '</a>';
                 }
             }
 
             var skillsHTML = d.skills.map(function(skill) {
-                return '<span class="skill-badge">' + skill + '</span>';
+                return nl + tab + tab + tab + '<span class="skill-badge">' + skill + '</span>';
             }).join('');
 
             var certsHTML = d.certifications.map(function(cert) {
-                var imgHtml = cert.image ? '<img src="' + cert.image + '" alt="' + cert.name + '">' : '<div class="cert-placeholder"><i class="fas fa-certificate"></i></div>';
-                var dateHtml = cert.date ? '<p class="cert-date"><i class="fas fa-calendar-alt"></i> ' + cert.date + '</p>' : '';
-                return '<div class="cert-slide"><div class="cert-card">' + imgHtml + '<h4>' + cert.name + '</h4><p>' + cert.platform + '</p>' + dateHtml + '</div></div>';
+                var imgHtml = cert.image ? '<img src="' + cert.image + '" alt="' + cert.name + '">' : '<div class="cert-placeholder">' + nl + tab + tab + tab + tab + tab + '<i class="fas fa-certificate"></i>' + nl + tab + tab + tab + tab + '</div>';
+                var dateHtml = cert.date ? nl + tab + tab + tab + tab + '<p class="cert-date"><i class="fas fa-calendar-alt"></i> ' + cert.date + '</p>' : '';
+                return nl + tab + tab + tab + '<div class="cert-slide">' + nl + tab + tab + tab + tab + '<div class="cert-card">' + nl + tab + tab + tab + tab + tab + imgHtml + nl + tab + tab + tab + tab + tab + '<h4>' + cert.name + '</h4>' + nl + tab + tab + tab + tab + tab + '<p>' + cert.platform + '</p>' + dateHtml + nl + tab + tab + tab + tab + '</div>' + nl + tab + tab + tab + '</div>';
             }).join('');
             
             var certDotsHTML = d.certifications.map(function(_, index) {
-                return '<div class="cert-nav-dot' + (index === 0 ? ' active' : '') + '" onclick="goToSlide(' + index + ')"></div>';
+                return nl + tab + tab + tab + '<div class="cert-nav-dot' + (index === 0 ? ' active' : '') + '" onclick="goToSlide(' + index + ')"></div>';
             }).join('');
 
             var projectsHTML = d.projects.map(function(proj) {
-                var linkHtml = proj.link ? '<a href="' + proj.link + '" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>' : '';
-                return '<div class="project-card"><h3>' + proj.title + '</h3><p class="tech">' + proj.tech + '</p><p class="desc">' + proj.desc + '</p>' + linkHtml + '</div>';
+                var linkHtml = proj.link ? nl + tab + tab + tab + tab + '<a href="' + proj.link + '" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i> View Project</a>' : '';
+                return nl + tab + tab + tab + '<div class="project-card">' + nl + tab + tab + tab + tab + '<h3>' + proj.title + '</h3>' + nl + tab + tab + tab + tab + '<p class="tech">' + proj.tech + '</p>' + nl + tab + tab + tab + tab + '<p class="desc">' + proj.desc + '</p>' + linkHtml + nl + tab + tab + tab + '</div>';
             }).join('');
 
             var eduHTML = '';
             if (d.academic.graduation && d.academic.graduation.name) {
-                eduHTML += '<div class="edu-card"><h3>' + (d.academic.graduation.degree || 'Graduation') + ' - ' + (d.academic.graduation.branch || '') + '</h3><p class="school">' + d.academic.graduation.name + '</p><p class="details">CGPA: ' + (d.academic.graduation.cgpa || 'N/A') + ' | ' + (d.academic.graduation.year || '') + '</p></div>';
+                eduHTML += nl + tab + tab + tab + '<div class="edu-card">' + nl + tab + tab + tab + tab + '<h3>' + (d.academic.graduation.degree || 'Graduation') + ' - ' + (d.academic.graduation.branch || '') + '</h3>' + nl + tab + tab + tab + tab + '<p class="school">' + d.academic.graduation.name + '</p>' + nl + tab + tab + tab + tab + '<p class="details">CGPA: ' + (d.academic.graduation.cgpa || 'N/A') + ' | ' + (d.academic.graduation.year || '') + '</p>' + nl + tab + tab + tab + '</div>';
             }
             if (d.academic.intermediate && d.academic.intermediate.name) {
-                eduHTML += '<div class="edu-card"><h3>Intermediate - ' + (d.academic.intermediate.stream || '') + '</h3><p class="school">' + d.academic.intermediate.name + '</p><p class="details">Score: ' + (d.academic.intermediate.score || 'N/A') + ' | ' + (d.academic.intermediate.year || '') + '</p></div>';
+                eduHTML += nl + tab + tab + tab + '<div class="edu-card">' + nl + tab + tab + tab + tab + '<h3>Intermediate - ' + (d.academic.intermediate.stream || '') + '</h3>' + nl + tab + tab + tab + tab + '<p class="school">' + d.academic.intermediate.name + '</p>' + nl + tab + tab + tab + tab + '<p class="details">Score: ' + (d.academic.intermediate.score || 'N/A') + ' | ' + (d.academic.intermediate.year || '') + '</p>' + nl + tab + tab + tab + '</div>';
             }
             if (d.academic.school && d.academic.school.name) {
-                eduHTML += '<div class="edu-card"><h3>School (10th) - ' + (d.academic.school.board || '') + '</h3><p class="school">' + d.academic.school.name + '</p><p class="details">Score: ' + (d.academic.school.score || 'N/A') + ' | ' + (d.academic.school.year || '') + '</p></div>';
+                eduHTML += nl + tab + tab + tab + '<div class="edu-card">' + nl + tab + tab + tab + tab + '<h3>School (10th) - ' + (d.academic.school.board || '') + '</h3>' + nl + tab + tab + tab + tab + '<p class="school">' + d.academic.school.name + '</p>' + nl + tab + tab + tab + tab + '<p class="details">Score: ' + (d.academic.school.score || 'N/A') + ' | ' + (d.academic.school.year || '') + '</p>' + nl + tab + tab + tab + '</div>';
             }
 
-            var html = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>' + (d.personal.name || 'Portfolio') + ' - Portfolio</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link href="https://fonts.googleapis.com/css2?family=' + t.font.replace(' ', '+') + ':wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>';
-            
-            html += '* { margin: 0; padding: 0; box-sizing: border-box; font-family: "' + t.font + '", sans-serif; }';
-            html += 'body { background: ' + (isDark ? '#1a1a2e' : '#f5f5f5') + '; color: ' + (isDark ? '#fff' : '#333') + '; }';
-            html += '.container { max-width: 1200px; margin: 0 auto; padding: 20px; }';
-            html += '.header { background: linear-gradient(135deg, ' + t.primary + ', ' + t.secondary + '); padding: 60px 20px; text-align: center; color: white; border-radius: 0 0 ' + t.borderRadius + 'px ' + t.borderRadius + 'px; }';
-            html += '.profile-img { width: 150px; height: 150px; border-radius: 50%; border: 5px solid rgba(255,255,255,0.3); object-fit: cover; margin-bottom: 20px; }';
-            html += '.header h1 { font-size: 2.5rem; margin-bottom: 10px; }';
-            html += '.header p { opacity: 0.9; max-width: 600px; margin: 0 auto; }';
-            html += '.contact-info { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; font-size: 0.9rem; }';
-            html += '.contact-info span { display: flex; align-items: center; gap: 5px; }';
-            html += '.social-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }';
-            html += '.social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: transform 0.3s, background 0.3s; }';
-            html += '.social-icon:hover { transform: scale(1.1); background: rgba(255,255,255,0.3); }';
-            html += '.section { background: ' + (isDark ? '#16213e' : '#fff') + '; border-radius: ' + t.borderRadius + 'px; padding: 30px; margin: 30px 0; ' + (t.cardStyle === 'shadow' ? 'box-shadow: 0 10px 40px rgba(0,0,0,0.1);' : t.cardStyle === 'border' ? 'border: 2px solid ' + t.primary + ';' : 'background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);') + ' }';
-            html += '.section h2 { color: ' + t.primary + '; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }';
-            html += '.section h2 i { color: ' + t.secondary + '; }';
-            html += '.education-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }';
-            html += '.edu-card { padding: 20px; border-left: 4px solid ' + t.primary + '; background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + '; border-radius: 0 ' + t.borderRadius + 'px ' + t.borderRadius + 'px 0; }';
-            html += '.edu-card h3 { color: ' + t.primary + '; margin-bottom: 5px; }';
-            html += '.edu-card .school { font-weight: 500; margin-bottom: 5px; }';
-            html += '.edu-card .details { font-size: 0.9rem; color: ' + (isDark ? '#aaa' : '#666') + '; }';
-            html += '.skills-container { display: flex; flex-wrap: wrap; gap: 10px; }';
-            html += '.skill-badge { padding: 8px 16px; background: linear-gradient(135deg, ' + t.primary + ', ' + t.secondary + '); color: white; border-radius: 20px; font-size: 0.9rem; }';
-            html += '.certs-slideshow { position: relative; max-width: 800px; margin: 0 auto; overflow: hidden; border-radius: ' + t.borderRadius + 'px; }';
-            html += '.cert-slides-container { display: flex; transition: transform 0.6s ease-in-out; }';
-            html += '.cert-slide { min-width: 100%; padding: 20px; box-sizing: border-box; }';
-            html += '.cert-card { background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + '; border-radius: ' + t.borderRadius + 'px; padding: 40px; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }';
-            html += '.cert-card img { width: 100%; max-width: 600px; height: 400px; object-fit: contain; border-radius: ' + (parseInt(t.borderRadius)/2) + 'px; margin-bottom: 25px; border: 4px solid ' + t.primary + '33; background: white; }';
-            html += '.cert-placeholder { width: 100%; max-width: 600px; height: 400px; background: linear-gradient(135deg, ' + t.primary + '22, ' + t.secondary + '22); border-radius: ' + (parseInt(t.borderRadius)/2) + 'px; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; }';
-            html += '.cert-placeholder i { font-size: 6rem; color: ' + t.primary + '; }';
-            html += '.cert-card h4 { color: ' + t.primary + '; font-size: 1.6rem; font-weight: 600; margin-bottom: 10px; }';
-            html += '.cert-card p { font-size: 1.1rem; color: ' + (isDark ? '#aaa' : '#666') + '; }';
-            html += '.cert-card .cert-date { font-size: 1rem; color: ' + t.secondary + '; margin-top: 8px; }';
-            html += '.cert-nav { display: flex; justify-content: center; gap: 12px; margin-top: 25px; }';
-            html += '.cert-nav-dot { width: 14px; height: 14px; border-radius: 50%; background: ' + (isDark ? '#444' : '#ddd') + '; cursor: pointer; transition: all 0.3s; }';
-            html += '.cert-nav-dot.active { background: ' + t.primary + '; transform: scale(1.3); }';
-            html += '.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }';
-            html += '.project-card { background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + '; border-radius: ' + t.borderRadius + 'px; padding: 25px; transition: transform 0.3s; }';
-            html += '.project-card:hover { transform: translateY(-5px); }';
-            html += '.project-card h3 { color: ' + t.primary + '; margin-bottom: 10px; }';
-            html += '.project-card .tech { color: ' + t.secondary + '; font-size: 0.9rem; margin-bottom: 10px; }';
-            html += '.project-card .desc { color: ' + (isDark ? '#ccc' : '#666') + '; font-size: 0.95rem; line-height: 1.6; }';
-            html += '.project-link { display: inline-block; margin-top: 15px; color: ' + t.primary + '; text-decoration: none; font-weight: 500; }';
-            html += '.project-link:hover { text-decoration: underline; }';
-            html += '.footer { text-align: center; padding: 30px; color: ' + (isDark ? '#aaa' : '#666') + '; }';
-            html += '@media (max-width: 768px) { .header h1 { font-size: 1.8rem; } .contact-info { flex-direction: column; gap: 10px; } .cert-card img, .cert-placeholder { height: 280px; } }';
-            html += '</style></head><body>';
+            var html = '<!DOCTYPE html>' + nl;
+            html += '<html lang="en">' + nl;
+            html += '<head>' + nl;
+            html += tab + '<meta charset="UTF-8">' + nl;
+            html += tab + '<meta name="viewport" content="width=device-width, initial-scale=1.0">' + nl;
+            html += tab + '<title>' + (d.personal.name || 'Portfolio') + ' - Portfolio</title>' + nl;
+            html += tab + '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">' + nl;
+            html += tab + '<link href="https://fonts.googleapis.com/css2?family=' + t.font.replace(' ', '+') + ':wght@300;400;500;600;700&display=swap" rel="stylesheet">' + nl;
+            html += tab + '<style>' + nl;
+            html += tab + tab + '* {' + nl;
+            html += tab + tab + tab + 'margin: 0;' + nl;
+            html += tab + tab + tab + 'padding: 0;' + nl;
+            html += tab + tab + tab + 'box-sizing: border-box;' + nl;
+            html += tab + tab + tab + 'font-family: "' + t.font + '", sans-serif;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + 'body {' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#1a1a2e' : '#f5f5f5') + ';' + nl;
+            html += tab + tab + tab + 'color: ' + (isDark ? '#fff' : '#333') + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.container {' + nl;
+            html += tab + tab + tab + 'max-width: 1200px;' + nl;
+            html += tab + tab + tab + 'margin: 0 auto;' + nl;
+            html += tab + tab + tab + 'padding: 20px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.header {' + nl;
+            html += tab + tab + tab + 'background: linear-gradient(135deg, ' + t.primary + ', ' + t.secondary + ');' + nl;
+            html += tab + tab + tab + 'padding: 60px 20px;' + nl;
+            html += tab + tab + tab + 'text-align: center;' + nl;
+            html += tab + tab + tab + 'color: white;' + nl;
+            html += tab + tab + tab + 'border-radius: 0 0 ' + t.borderRadius + 'px ' + t.borderRadius + 'px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.profile-img {' + nl;
+            html += tab + tab + tab + 'width: 150px;' + nl;
+            html += tab + tab + tab + 'height: 150px;' + nl;
+            html += tab + tab + tab + 'border-radius: 50%;' + nl;
+            html += tab + tab + tab + 'border: 5px solid rgba(255,255,255,0.3);' + nl;
+            html += tab + tab + tab + 'object-fit: cover;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 20px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.header h1 {' + nl;
+            html += tab + tab + tab + 'font-size: 2.5rem;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.header p {' + nl;
+            html += tab + tab + tab + 'opacity: 0.9;' + nl;
+            html += tab + tab + tab + 'max-width: 600px;' + nl;
+            html += tab + tab + tab + 'margin: 0 auto;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.contact-info {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'justify-content: center;' + nl;
+            html += tab + tab + tab + 'gap: 20px;' + nl;
+            html += tab + tab + tab + 'flex-wrap: wrap;' + nl;
+            html += tab + tab + tab + 'margin-top: 20px;' + nl;
+            html += tab + tab + tab + 'font-size: 0.9rem;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.contact-info span {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'align-items: center;' + nl;
+            html += tab + tab + tab + 'gap: 5px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.social-links {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'justify-content: center;' + nl;
+            html += tab + tab + tab + 'gap: 15px;' + nl;
+            html += tab + tab + tab + 'margin-top: 20px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.social-icon {' + nl;
+            html += tab + tab + tab + 'width: 40px;' + nl;
+            html += tab + tab + tab + 'height: 40px;' + nl;
+            html += tab + tab + tab + 'border-radius: 50%;' + nl;
+            html += tab + tab + tab + 'background: rgba(255,255,255,0.2);' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'align-items: center;' + nl;
+            html += tab + tab + tab + 'justify-content: center;' + nl;
+            html += tab + tab + tab + 'color: white;' + nl;
+            html += tab + tab + tab + 'text-decoration: none;' + nl;
+            html += tab + tab + tab + 'transition: transform 0.3s, background 0.3s;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.social-icon:hover {' + nl;
+            html += tab + tab + tab + 'transform: scale(1.1);' + nl;
+            html += tab + tab + tab + 'background: rgba(255,255,255,0.3);' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.section {' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#16213e' : '#fff') + ';' + nl;
+            html += tab + tab + tab + 'border-radius: ' + t.borderRadius + 'px;' + nl;
+            html += tab + tab + tab + 'padding: 30px;' + nl;
+            html += tab + tab + tab + 'margin: 30px 0;' + nl;
+            html += tab + tab + tab + (t.cardStyle === 'shadow' ? 'box-shadow: 0 10px 40px rgba(0,0,0,0.1);' : t.cardStyle === 'border' ? 'border: 2px solid ' + t.primary + ';' : 'background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);') + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.section h2 {' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'margin-bottom: 20px;' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'align-items: center;' + nl;
+            html += tab + tab + tab + 'gap: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.section h2 i {' + nl;
+            html += tab + tab + tab + 'color: ' + t.secondary + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.education-grid {' + nl;
+            html += tab + tab + tab + 'display: grid;' + nl;
+            html += tab + tab + tab + 'grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));' + nl;
+            html += tab + tab + tab + 'gap: 20px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.edu-card {' + nl;
+            html += tab + tab + tab + 'padding: 20px;' + nl;
+            html += tab + tab + tab + 'border-left: 4px solid ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + ';' + nl;
+            html += tab + tab + tab + 'border-radius: 0 ' + t.borderRadius + 'px ' + t.borderRadius + 'px 0;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.edu-card h3 {' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'margin-bottom: 5px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.edu-card .school {' + nl;
+            html += tab + tab + tab + 'font-weight: 500;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 5px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.edu-card .details {' + nl;
+            html += tab + tab + tab + 'font-size: 0.9rem;' + nl;
+            html += tab + tab + tab + 'color: ' + (isDark ? '#aaa' : '#666') + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.skills-container {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'flex-wrap: wrap;' + nl;
+            html += tab + tab + tab + 'gap: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.skill-badge {' + nl;
+            html += tab + tab + tab + 'padding: 8px 16px;' + nl;
+            html += tab + tab + tab + 'background: linear-gradient(135deg, ' + t.primary + ', ' + t.secondary + ');' + nl;
+            html += tab + tab + tab + 'color: white;' + nl;
+            html += tab + tab + tab + 'border-radius: 20px;' + nl;
+            html += tab + tab + tab + 'font-size: 0.9rem;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.certs-slideshow {' + nl;
+            html += tab + tab + tab + 'position: relative;' + nl;
+            html += tab + tab + tab + 'max-width: 800px;' + nl;
+            html += tab + tab + tab + 'margin: 0 auto;' + nl;
+            html += tab + tab + tab + 'overflow: hidden;' + nl;
+            html += tab + tab + tab + 'border-radius: ' + t.borderRadius + 'px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-slides-container {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'transition: transform 0.6s ease-in-out;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-slide {' + nl;
+            html += tab + tab + tab + 'min-width: 100%;' + nl;
+            html += tab + tab + tab + 'padding: 20px;' + nl;
+            html += tab + tab + tab + 'box-sizing: border-box;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-card {' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + ';' + nl;
+            html += tab + tab + tab + 'border-radius: ' + t.borderRadius + 'px;' + nl;
+            html += tab + tab + tab + 'padding: 40px;' + nl;
+            html += tab + tab + tab + 'text-align: center;' + nl;
+            html += tab + tab + tab + 'box-shadow: 0 10px 40px rgba(0,0,0,0.1);' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-card img {' + nl;
+            html += tab + tab + tab + 'width: 100%;' + nl;
+            html += tab + tab + tab + 'max-width: 600px;' + nl;
+            html += tab + tab + tab + 'height: 400px;' + nl;
+            html += tab + tab + tab + 'object-fit: contain;' + nl;
+            html += tab + tab + tab + 'border-radius: ' + (parseInt(t.borderRadius)/2) + 'px;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 25px;' + nl;
+            html += tab + tab + tab + 'border: 4px solid ' + t.primary + '33;' + nl;
+            html += tab + tab + tab + 'background: white;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-placeholder {' + nl;
+            html += tab + tab + tab + 'width: 100%;' + nl;
+            html += tab + tab + tab + 'max-width: 600px;' + nl;
+            html += tab + tab + tab + 'height: 400px;' + nl;
+            html += tab + tab + tab + 'background: linear-gradient(135deg, ' + t.primary + '22, ' + t.secondary + '22);' + nl;
+            html += tab + tab + tab + 'border-radius: ' + (parseInt(t.borderRadius)/2) + 'px;' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'align-items: center;' + nl;
+            html += tab + tab + tab + 'justify-content: center;' + nl;
+            html += tab + tab + tab + 'margin: 0 auto 25px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-placeholder i {' + nl;
+            html += tab + tab + tab + 'font-size: 6rem;' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-card h4 {' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'font-size: 1.6rem;' + nl;
+            html += tab + tab + tab + 'font-weight: 600;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-card p {' + nl;
+            html += tab + tab + tab + 'font-size: 1.1rem;' + nl;
+            html += tab + tab + tab + 'color: ' + (isDark ? '#aaa' : '#666') + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-card .cert-date {' + nl;
+            html += tab + tab + tab + 'font-size: 1rem;' + nl;
+            html += tab + tab + tab + 'color: ' + t.secondary + ';' + nl;
+            html += tab + tab + tab + 'margin-top: 8px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-nav {' + nl;
+            html += tab + tab + tab + 'display: flex;' + nl;
+            html += tab + tab + tab + 'justify-content: center;' + nl;
+            html += tab + tab + tab + 'gap: 12px;' + nl;
+            html += tab + tab + tab + 'margin-top: 25px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-nav-dot {' + nl;
+            html += tab + tab + tab + 'width: 14px;' + nl;
+            html += tab + tab + tab + 'height: 14px;' + nl;
+            html += tab + tab + tab + 'border-radius: 50%;' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#444' : '#ddd') + ';' + nl;
+            html += tab + tab + tab + 'cursor: pointer;' + nl;
+            html += tab + tab + tab + 'transition: all 0.3s;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.cert-nav-dot.active {' + nl;
+            html += tab + tab + tab + 'background: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'transform: scale(1.3);' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.projects-grid {' + nl;
+            html += tab + tab + tab + 'display: grid;' + nl;
+            html += tab + tab + tab + 'grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));' + nl;
+            html += tab + tab + tab + 'gap: 20px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-card {' + nl;
+            html += tab + tab + tab + 'background: ' + (isDark ? '#1a1a2e' : '#f9f9f9') + ';' + nl;
+            html += tab + tab + tab + 'border-radius: ' + t.borderRadius + 'px;' + nl;
+            html += tab + tab + tab + 'padding: 25px;' + nl;
+            html += tab + tab + tab + 'transition: transform 0.3s;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-card:hover {' + nl;
+            html += tab + tab + tab + 'transform: translateY(-5px);' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-card h3 {' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'margin-bottom: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-card .tech {' + nl;
+            html += tab + tab + tab + 'color: ' + t.secondary + ';' + nl;
+            html += tab + tab + tab + 'font-size: 0.9rem;' + nl;
+            html += tab + tab + tab + 'margin-bottom: 10px;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-card .desc {' + nl;
+            html += tab + tab + tab + 'color: ' + (isDark ? '#ccc' : '#666') + ';' + nl;
+            html += tab + tab + tab + 'font-size: 0.95rem;' + nl;
+            html += tab + tab + tab + 'line-height: 1.6;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-link {' + nl;
+            html += tab + tab + tab + 'display: inline-block;' + nl;
+            html += tab + tab + tab + 'margin-top: 15px;' + nl;
+            html += tab + tab + tab + 'color: ' + t.primary + ';' + nl;
+            html += tab + tab + tab + 'text-decoration: none;' + nl;
+            html += tab + tab + tab + 'font-weight: 500;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.project-link:hover {' + nl;
+            html += tab + tab + tab + 'text-decoration: underline;' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '.footer {' + nl;
+            html += tab + tab + tab + 'text-align: center;' + nl;
+            html += tab + tab + tab + 'padding: 30px;' + nl;
+            html += tab + tab + tab + 'color: ' + (isDark ? '#aaa' : '#666') + ';' + nl;
+            html += tab + tab + '}' + nl + nl;
+            html += tab + tab + '@media (max-width: 768px) {' + nl;
+            html += tab + tab + tab + '.header h1 {' + nl;
+            html += tab + tab + tab + tab + 'font-size: 1.8rem;' + nl;
+            html += tab + tab + tab + '}' + nl;
+            html += tab + tab + tab + '.contact-info {' + nl;
+            html += tab + tab + tab + tab + 'flex-direction: column;' + nl;
+            html += tab + tab + tab + tab + 'gap: 10px;' + nl;
+            html += tab + tab + tab + '}' + nl;
+            html += tab + tab + tab + '.cert-card img, .cert-placeholder {' + nl;
+            html += tab + tab + tab + tab + 'height: 280px;' + nl;
+            html += tab + tab + tab + '}' + nl;
+            html += tab + tab + '}' + nl;
+            html += tab + '</style>' + nl;
+            html += '</head>' + nl;
+            html += '<body>' + nl + nl;
 
-            html += '<header class="header">';
+            html += tab + '<header class="header">' + nl;
             if (d.personal.photo) {
-                html += '<img src="' + d.personal.photo + '" alt="' + d.personal.name + '" class="profile-img">';
+                html += tab + tab + '<img src="' + d.personal.photo + '" alt="' + d.personal.name + '" class="profile-img">' + nl;
             }
-            html += '<h1>' + (d.personal.name || 'Your Name') + '</h1>';
-            html += '<p>' + (d.personal.summary || '') + '</p>';
-            html += '<div class="contact-info">';
-            if (d.personal.email) html += '<span><i class="fas fa-envelope"></i> ' + d.personal.email + '</span>';
-            if (d.personal.mobile) html += '<span><i class="fas fa-phone"></i> ' + d.personal.mobile + '</span>';
-            if (d.personal.address) html += '<span><i class="fas fa-map-marker-alt"></i> ' + d.personal.address + ', ' + d.personal.country + '</span>';
-            html += '</div>';
-            if (socialLinks) html += '<div class="social-links">' + socialLinks + '</div>';
-            html += '</header>';
+            html += tab + tab + '<h1>' + (d.personal.name || 'Your Name') + '</h1>' + nl;
+            html += tab + tab + '<p>' + (d.personal.summary || '') + '</p>' + nl;
+            html += tab + tab + '<div class="contact-info">' + nl;
+            if (d.personal.email) html += tab + tab + tab + '<span><i class="fas fa-envelope"></i> ' + d.personal.email + '</span>' + nl;
+            if (d.personal.mobile) html += tab + tab + tab + '<span><i class="fas fa-phone"></i> ' + d.personal.mobile + '</span>' + nl;
+            if (d.personal.address) html += tab + tab + tab + '<span><i class="fas fa-map-marker-alt"></i> ' + d.personal.address + ', ' + d.personal.country + '</span>' + nl;
+            html += tab + tab + '</div>' + nl;
+            if (socialLinks) {
+                html += tab + tab + '<div class="social-links">' + socialLinks + nl + tab + tab + '</div>' + nl;
+            }
+            html += tab + '</header>' + nl + nl;
 
-            html += '<div class="container">';
+            html += tab + '<div class="container">' + nl;
 
             if (eduHTML) {
-                html += '<section class="section"><h2><i class="fas fa-graduation-cap"></i> Education</h2><div class="education-grid">' + eduHTML + '</div></section>';
+                html += nl + tab + tab + '<section class="section">' + nl;
+                html += tab + tab + tab + '<h2><i class="fas fa-graduation-cap"></i> Education</h2>' + nl;
+                html += tab + tab + tab + '<div class="education-grid">' + eduHTML + nl + tab + tab + tab + '</div>' + nl;
+                html += tab + tab + '</section>' + nl;
             }
 
             if (d.skills.length > 0) {
-                html += '<section class="section"><h2><i class="fas fa-cogs"></i> Skills</h2><div class="skills-container">' + skillsHTML + '</div></section>';
+                html += nl + tab + tab + '<section class="section">' + nl;
+                html += tab + tab + tab + '<h2><i class="fas fa-cogs"></i> Skills</h2>' + nl;
+                html += tab + tab + tab + '<div class="skills-container">' + skillsHTML + nl + tab + tab + tab + '</div>' + nl;
+                html += tab + tab + '</section>' + nl;
             }
 
             if (d.certifications.length > 0) {
-                html += '<section class="section"><h2><i class="fas fa-certificate"></i> Certifications</h2>';
-                html += '<div class="certs-slideshow"><div class="cert-slides-container" id="certSlides">' + certsHTML + '</div></div>';
-                html += '<div class="cert-nav" id="certNav">' + certDotsHTML + '</div>';
-                html += '</section>';
+                html += nl + tab + tab + '<section class="section">' + nl;
+                html += tab + tab + tab + '<h2><i class="fas fa-certificate"></i> Certifications</h2>' + nl;
+                html += tab + tab + tab + '<div class="certs-slideshow">' + nl;
+                html += tab + tab + tab + tab + '<div class="cert-slides-container" id="certSlides">' + certsHTML + nl + tab + tab + tab + tab + '</div>' + nl;
+                html += tab + tab + tab + '</div>' + nl;
+                html += tab + tab + tab + '<div class="cert-nav" id="certNav">' + certDotsHTML + nl + tab + tab + tab + '</div>' + nl;
+                html += tab + tab + '</section>' + nl;
             }
 
             if (d.projects.length > 0) {
-                html += '<section class="section"><h2><i class="fas fa-project-diagram"></i> Projects</h2><div class="projects-grid">' + projectsHTML + '</div></section>';
+                html += nl + tab + tab + '<section class="section">' + nl;
+                html += tab + tab + tab + '<h2><i class="fas fa-project-diagram"></i> Projects</h2>' + nl;
+                html += tab + tab + tab + '<div class="projects-grid">' + projectsHTML + nl + tab + tab + tab + '</div>' + nl;
+                html += tab + tab + '</section>' + nl;
             }
 
-            html += '</div>';
-            html += '<footer class="footer"><p>&copy; ' + new Date().getFullYear() + ' ' + (d.personal.name || 'Portfolio') + '. Created with myfolio.</p></footer>';
+            html += nl + tab + '</div>' + nl + nl;
+            html += tab + '<footer class="footer">' + nl;
+            html += tab + tab + '<p>&copy; ' + new Date().getFullYear() + ' ' + (d.personal.name || 'Portfolio') + '. Created with myfolio.</p>' + nl;
+            html += tab + '</footer>' + nl + nl;
 
             if (d.certifications.length > 0) {
-                html += '<script>';
-                html += 'var currentSlideIndex = 0;';
-                html += 'var totalSlides = ' + d.certifications.length + ';';
-                html += 'function updateSlide() {';
-                html += '  var container = document.getElementById("certSlides");';
-                html += '  var dots = document.querySelectorAll(".cert-nav-dot");';
-                html += '  if (container) container.style.transform = "translateX(-" + (currentSlideIndex * 100) + "%)";';
-                html += '  dots.forEach(function(dot, index) { dot.classList.toggle("active", index === currentSlideIndex); });';
-                html += '}';
-                html += 'function goToSlide(index) { currentSlideIndex = index; updateSlide(); }';
-                html += 'function autoSlide() { currentSlideIndex = (currentSlideIndex + 1) % totalSlides; updateSlide(); }';
-                html += 'document.addEventListener("DOMContentLoaded", function() { setInterval(autoSlide, 3000); });';
-                html += '<\/script>';
+                html += tab + '<script>' + nl;
+                html += tab + tab + 'var currentSlideIndex = 0;' + nl;
+                html += tab + tab + 'var totalSlides = ' + d.certifications.length + ';' + nl + nl;
+                html += tab + tab + 'function updateSlide() {' + nl;
+                html += tab + tab + tab + 'var container = document.getElementById("certSlides");' + nl;
+                html += tab + tab + tab + 'var dots = document.querySelectorAll(".cert-nav-dot");' + nl;
+                html += tab + tab + tab + 'if (container) {' + nl;
+                html += tab + tab + tab + tab + 'container.style.transform = "translateX(-" + (currentSlideIndex * 100) + "%)";' + nl;
+                html += tab + tab + tab + '}' + nl;
+                html += tab + tab + tab + 'dots.forEach(function(dot, index) {' + nl;
+                html += tab + tab + tab + tab + 'dot.classList.toggle("active", index === currentSlideIndex);' + nl;
+                html += tab + tab + tab + '});' + nl;
+                html += tab + tab + '}' + nl + nl;
+                html += tab + tab + 'function goToSlide(index) {' + nl;
+                html += tab + tab + tab + 'currentSlideIndex = index;' + nl;
+                html += tab + tab + tab + 'updateSlide();' + nl;
+                html += tab + tab + '}' + nl + nl;
+                html += tab + tab + 'function autoSlide() {' + nl;
+                html += tab + tab + tab + 'currentSlideIndex = (currentSlideIndex + 1) % totalSlides;' + nl;
+                html += tab + tab + tab + 'updateSlide();' + nl;
+                html += tab + tab + '}' + nl + nl;
+                html += tab + tab + 'document.addEventListener("DOMContentLoaded", function() {' + nl;
+                html += tab + tab + tab + 'setInterval(autoSlide, 3000);' + nl;
+                html += tab + tab + '});' + nl;
+                html += tab + '<\/script>' + nl + nl;
             }
 
-            html += '</body></html>';
+            html += '</body>' + nl;
+            html += '</html>';
             return html;
         }
 
